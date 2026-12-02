@@ -1,4 +1,4 @@
-# SW Chosen 1.3
+# SW Chosen 1.4
 
 **SW Chosen** is Shadow Warrior (the VoidSW port) with online lobbies without port forwarding, a LAN game finder, a live game dashboard and touch controls. It runs on **Windows, Linux, macOS, Android, iPad/iPhone and in web browsers**, and all of them play together.
 
@@ -8,16 +8,20 @@ You need your own `SW.GRP`: Shadow Warrior Classic Complete or Classic Redux (GO
 
 | File | For |
 | --- | --- |
-| `ShadowWarrior-Chosen-1.3-win64.zip` | Windows 10/11 (64-bit) |
-| `ShadowWarrior-Chosen-1.3-linux-x64.zip` | Linux on PCs (x86_64), any distribution from about 2022 on, nothing to install |
-| `ShadowWarrior-Chosen-1.3-linux-arm64.zip` | Linux on ARM (Raspberry Pi 4/5 with a 64-bit system, ARM laptops and handhelds) |
-| `ShadowWarrior-Chosen-1.3-macos.zip` | macOS 11 or newer, Apple Silicon and Intel |
-| `ShadowWarrior-Chosen-1.3-android.apk` | Android 5 or newer (phones, tablets, Chromebooks) |
-| `ShadowWarrior-Chosen-1.3-ios.ipa` | iPad/iPhone with iOS 15 or newer (unsigned: sideload it with Signulous, Sideloadly or AltStore) |
-| `ShadowWarrior-Chosen-1.3-web.zip` | the web version; every SW Chosen server installs it by itself and serves it at `/play/` |
+| `ShadowWarrior-Chosen-1.4-win64.zip` | Windows 10/11 (64-bit) |
+| `ShadowWarrior-Chosen-1.4-linux-x64.zip` | Linux on PCs (x86_64), any distribution from about 2022 on, nothing to install |
+| `ShadowWarrior-Chosen-1.4-linux-arm64.zip` | Linux on ARM (Raspberry Pi 4/5 with a 64-bit system, ARM laptops and handhelds) |
+| `ShadowWarrior-Chosen-1.4-macos.zip` | macOS 11 or newer, Apple Silicon and Intel |
+| `ShadowWarrior-Chosen-1.4-android.apk` | Android 5 or newer (phones, tablets, Chromebooks) |
+| `ShadowWarrior-Chosen-1.4-ios.ipa` | iPad/iPhone with iOS 15 or newer (unsigned: sideload it with Signulous, Sideloadly or AltStore) |
+| `ShadowWarrior-Chosen-1.4-web.zip` | the web version; every SW Chosen server installs it by itself and serves it at `/play/` |
 
-Everybody in a network game needs **1.3**.
+Everybody in a network game needs **1.4**.
 
+
+## New in 1.4
+- **Match types** for WangBang (MATCH on the PLAY WITH BOTS page and in the host's Net Options), in bot matches and network games, bots included: **Last Man Standing** (3 lives each; who is out stays down; the last one left wins the round) and **Juggernaut** (the first to score becomes the juggernaut with 300 health and a bigger body; who kills the juggernaut becomes it; 10 kills as the juggernaut win), next to the **Gun Game**.
+- This version's downloads are Windows, Android and the web version (Linux, macOS and iPad builds are paused).
 
 ## New in 1.3
 - **Gun Game** for WangBang (MATCH on the PLAY WITH BOTS page and in the host's Net Options): every kill gives the next weapon (Uzi, riot gun, rail gun, missiles, guardian head, grenades, shurikens, then the sword); a sword kill wins. Bots play it too, and it works in network games.

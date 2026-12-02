@@ -6581,6 +6581,8 @@ DoPlayerBeginDie(PLAYERp pp)
     if (GodMode)
         return;
 
+    chosenModeDeath(pp);  // SW Chosen: Last Man Standing lives (not while predicting)
+
     // Ensure these are initially locked
     pp->camq16ang = pp->q16ang;
     pp->camq16horiz = pp->q16horiz;
@@ -6933,7 +6935,8 @@ void DoPlayerDeathCheckKeys(PLAYERp pp)
     extern SWBOOL DemoMode,DemoDone;
 
     //if (TEST_SYNC_KEY(pp, SK_OPERATE))
-    if (TEST_SYNC_KEY(pp, SK_SPACE_BAR))
+    // SW Chosen: who is out of a Last Man Standing round stays down
+    if (TEST_SYNC_KEY(pp, SK_SPACE_BAR) && chosenModeMayRespawn(pp))
     {
         // Spawn a dead LoWang body for non-head deaths
         // Hey Frank, if you think of a better check, go ahead and put it in.

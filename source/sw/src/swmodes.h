@@ -5,7 +5,7 @@ GPL 2, see package/common/gpl-2.0.txt.
 */
 //-------------------------------------------------------------------------
 
-// SW Chosen: the Gun Game (swmodes.cpp)
+// SW Chosen: match types for WangBang (swmodes.cpp)
 
 #pragma once
 
@@ -14,9 +14,21 @@ GPL 2, see package/common/gpl-2.0.txt.
 struct PLAYERstruct;
 typedef struct PLAYERstruct *PLAYERp;
 
-extern int32_t gSwGunGame;   // menu / command line: 1 Gun Game
-extern int gChosenGunGame;   // the running game's
+enum
+{
+    kChosenMatchWangBang = 0,
+    kChosenMatchGunGame,
+    kChosenMatchLastMan,
+    kChosenMatchJuggernaut,
+    kChosenMatchMax
+};
 
-void chosenModeStart(int nGunGame);           // a new game: the host's (or the bot match's) choice
-void chosenModeKill(PLAYERp pp, PLAYERp killer);  // DoPlayerDeathMessage
-void chosenModeTick(void);                    // domovethings, every tic
+extern int32_t gSwMatch;     // the menu's choice
+extern int gChosenMatch;     // the running game's
+
+const char *chosenMatchName(int nMatch);
+void chosenModeStart(int nMatch);                    // a new game: the host's (or the bot match's) choice
+void chosenModeKill(PLAYERp pp, PLAYERp killer);     // DoPlayerDeathMessage
+void chosenModeDeath(PLAYERp pp);                    // DoPlayerBeginDie: every death
+bool chosenModeMayRespawn(PLAYERp pp);               // DoPlayerDeathCheckKeys
+void chosenModeTick(void);                           // domovethings, every tic

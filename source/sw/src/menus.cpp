@@ -552,7 +552,7 @@ static void MNU_ChosenBotsText(void)
     Bsnprintf(s_botSkillText, sizeof(s_botSkillText), "Difficulty: %s", kBotSkillNames[clamp(gSwBotSkill, 0, 3)]);
     Bsnprintf(s_netBotsText, sizeof(s_netBotsText), "Bots: %d", gSwNetBots);
     Bsnprintf(s_netBotSkillText, sizeof(s_netBotSkillText), "Bot Skill: %s", kBotSkillNames[clamp(gSwBotSkill, 0, 3)]);
-    Bsnprintf(s_gunGameText, sizeof(s_gunGameText), "Match: %s", gSwGunGame ? "Gun Game" : "WangBang");
+    Bsnprintf(s_gunGameText, sizeof(s_gunGameText), "Match: %s", chosenMatchName(gSwMatch));
     char const *pzDesc = LevelInfo[s_botLevel].Description;
     Bsnprintf(s_botLevelText, sizeof(s_botLevelText), "Level: %s", pzDesc && pzDesc[0] ? pzDesc : LevelInfo[s_botLevel].LevelName);
 }
@@ -599,7 +599,7 @@ void chosenNetBots(int nBots, int nSkill)
 
 SWBOOL MNU_ChosenGunGame(void)
 {
-    gSwGunGame = !gSwGunGame;
+    gSwMatch = (gSwMatch + 1) % kChosenMatchMax;
     MNU_ChosenBotsText();
     return TRUE;
 }
@@ -628,7 +628,7 @@ static SWBOOL MNU_ChosenBotsStart(void)
     FakeMultiNumPlayers = clamp(gSwBotCount, 1, MAX_SW_PLAYERS - 1);
     BotMode = TRUE;
     gNet.MultiGameType = MULTI_GAME_AI_BOTS;
-    chosenModeStart(gSwGunGame);
+    chosenModeStart(gSwMatch);
     ready2send = 0;
     Level = s_botLevel;
     ExitMenus();
@@ -2332,9 +2332,9 @@ MNU_StartNetGame(void)
         p.Nuke = gs.NetNuke;
         p.Bots = clamp(gSwNetBots, 0, MAX_SW_PLAYERS - max<int>(CommPlayers, 1));
         p.BotSkill = clamp(gSwBotSkill, 0, 3);
-        p.GunGame = gSwGunGame ? 1 : 0;
+        p.Match = (uint8_t)clamp(gSwMatch, 0, kChosenMatchMax - 1);
         chosenNetBots(p.Bots, p.BotSkill);  // the host plays them
-        chosenModeStart(p.GunGame);
+        chosenModeStart(p.Match);
 
         netbroadcastpacket((uint8_t*)(&p), sizeof(p));            // TENSW
     }
