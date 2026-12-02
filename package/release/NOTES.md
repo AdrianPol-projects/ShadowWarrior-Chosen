@@ -1,4 +1,4 @@
-# SW Chosen 1.1
+# SW Chosen 1.3
 
 **SW Chosen** is Shadow Warrior (the VoidSW port) with online lobbies without port forwarding, a LAN game finder, a live game dashboard and touch controls. It runs on **Windows, Linux, macOS, Android, iPad/iPhone and in web browsers**, and all of them play together.
 
@@ -8,16 +8,19 @@ You need your own `SW.GRP`: Shadow Warrior Classic Complete or Classic Redux (GO
 
 | File | For |
 | --- | --- |
-| `ShadowWarrior-Chosen-1.1-win64.zip` | Windows 10/11 (64-bit) |
-| `ShadowWarrior-Chosen-1.1-linux-x64.zip` | Linux on PCs (x86_64), any distribution from about 2022 on, nothing to install |
-| `ShadowWarrior-Chosen-1.1-linux-arm64.zip` | Linux on ARM (Raspberry Pi 4/5 with a 64-bit system, ARM laptops and handhelds) |
-| `ShadowWarrior-Chosen-1.1-macos.zip` | macOS 11 or newer, Apple Silicon and Intel |
-| `ShadowWarrior-Chosen-1.1-android.apk` | Android 5 or newer (phones, tablets, Chromebooks) |
-| `ShadowWarrior-Chosen-1.1-ios.ipa` | iPad/iPhone with iOS 15 or newer (unsigned: sideload it with Signulous, Sideloadly or AltStore) |
-| `ShadowWarrior-Chosen-1.1-web.zip` | the web version; every SW Chosen server installs it by itself and serves it at `/play/` |
+| `ShadowWarrior-Chosen-1.3-win64.zip` | Windows 10/11 (64-bit) |
+| `ShadowWarrior-Chosen-1.3-linux-x64.zip` | Linux on PCs (x86_64), any distribution from about 2022 on, nothing to install |
+| `ShadowWarrior-Chosen-1.3-linux-arm64.zip` | Linux on ARM (Raspberry Pi 4/5 with a 64-bit system, ARM laptops and handhelds) |
+| `ShadowWarrior-Chosen-1.3-macos.zip` | macOS 11 or newer, Apple Silicon and Intel |
+| `ShadowWarrior-Chosen-1.3-android.apk` | Android 5 or newer (phones, tablets, Chromebooks) |
+| `ShadowWarrior-Chosen-1.3-ios.ipa` | iPad/iPhone with iOS 15 or newer (unsigned: sideload it with Signulous, Sideloadly or AltStore) |
+| `ShadowWarrior-Chosen-1.3-web.zip` | the web version; every SW Chosen server installs it by itself and serves it at `/play/` |
 
-Everybody in a network game needs **1.1**.
+Everybody in a network game needs **1.3**.
 
+
+## New in 1.3
+- **Chat on the dashboard**: chat lines of a network game show on the game's live page, and lines written there show in the game.
 
 ## New in 1.1
 - **PLAY WITH BOTS** in MULTIPLAYER: WangBang against up to 7 computer players on the level you pick, 4 difficulties. The bots are Shadow Warrior's own (switched off in VoidSW), back and better: they turn and react like players instead of snapping onto you, shoot more or less often by difficulty, keep their distance by weapon, dodge rockets and respawn after a second.

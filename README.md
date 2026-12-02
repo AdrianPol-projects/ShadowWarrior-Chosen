@@ -15,7 +15,7 @@ Unzip, put your `SW.GRP` next to the game and start it. Shadow Warrior Classic C
   * **FIND LAN GAMES**: the games waiting on your network; pick one to join.
   * **ONLINE**: your server's address and key, then **HOST A LOBBY** or **FIND LOBBIES**. No port forwarding: the game traffic goes through a relay server: the public one, sw.pi-mole.com (leave SERVER empty), or your own ([SERVER.md](SERVER.md)). Lobbies can have a password.
   * **LEAVE NETWORK GAME**.
-* **Live dashboard** in the browser: lobbies, players' health, armor, weapons, keys, a live level map and an event list.
+* **Live dashboard** in the browser: lobbies, players' health, armor, weapons, keys, a live level map and an event list. Chat lines of a network game show on the dashboard, and lines written on the dashboard show in the game.
 * **Touch devices** (Android, iPad, phones and tablets in the browser): on-screen stick, finger look, fire/jump/duck/use buttons, a weapon picker, gyro aiming, a layout editor; the buttons hide while a controller is connected.
 * **Web version**: the whole game in Safari, Chrome, Edge or Firefox, installable as an app that works offline; your files stay in the browser.
 * **macOS** app for Apple Silicon and Intel, **Android** keeps everything in the `ShadowWarrior` folder of the main storage, **iPad** in Files > On My iPad > SW Chosen.

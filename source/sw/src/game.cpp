@@ -4680,6 +4680,7 @@ SEND_MESSAGE:
                     }
                 }
                 adduserquote(MessageInputString);
+                chosenChatSent(MessageInputString);
                 quotebot += 8;
                 quotebotgoal = quotebot;
             }

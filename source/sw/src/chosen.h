@@ -22,7 +22,7 @@ See the GNU General Public License for more details.
 #include "compat.h"
 
 #define CHOSEN_NAME "SW Chosen"
-#define CHOSEN_VERSION "1.2"
+#define CHOSEN_VERSION "1.3"
 
 // the public server ONLINE uses when SERVER is left empty (its page: live games and the web version)
 #ifndef CHOSEN_PUBLIC_SERVER
@@ -76,3 +76,5 @@ void chosenLanScanStop(void);
 
 // every frame: relay messages, LAN answers, stats for the dashboard
 void chosenFrame(void);
+// a chat line this player sent in a network game (the dashboard shows it)
+void chosenChatSent(const char *pzText);

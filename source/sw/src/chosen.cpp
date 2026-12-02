@@ -747,6 +747,25 @@ void chosenFrame(void)
             Bsnprintf(buffer, sizeof(buffer), "%s is joining", msgField(msg, 2).c_str());
             onlineSetStatus(buffer);
         }
+        else if (cmd == "chat")
+        {
+            // a line from the dashboard (or a lobby member not in the game): players' own lines
+            // already came through the game
+            std::string who = msgField(msg, 1), text = msgField(msg, 2);
+            bool bInGame = false;
+            short pnum;
+            TRAVERSE_CONNECT(pnum)
+            {
+                if (!Bstrcasecmp(Player[pnum].PlayerName, who.c_str()))
+                    bInGame = true;
+            }
+            if (!bInGame && !text.empty())
+            {
+                char buffer[96];
+                Bsnprintf(buffer, sizeof(buffer), "%s%s%s", who.c_str(), who.empty() ? "" : ": ", text.c_str());
+                adduserquote(buffer);
+            }
+        }
         else if (cmd == "hosted" && gOnlineMode == kOnlineReport)
             bReportSent = true;
         else if (cmd == "error" && gOnlineMode == kOnlineReport)
@@ -814,4 +833,14 @@ void chosenFrame(void)
     buildStats(stats);
     stats.insert(0, "stats\t");
     relaySendText(stats.c_str());
+}
+
+// a chat line this player sent in a network game: the lobby's dashboard gets it too
+void chosenChatSent(const char *pzText)
+{
+    if (gOnlineMode == kOnlineNone || relayStatus() != kRelayOnline || !pzText)
+        return;
+    std::string t = cleanField(pzText);
+    if (!t.empty())
+        relaySendText(("chat\t" + t.substr(0, 120)).c_str());
 }
