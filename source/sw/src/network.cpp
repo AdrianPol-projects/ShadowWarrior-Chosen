@@ -29,6 +29,7 @@ Prepared for public release: 03/28/2005 - Charlie Wiederhold, 3D Realms
 
 #include "keys.h"
 #include "swmodes.h"
+#include "swcoop.h"
 #include "game.h"
 #include "config.h"
 #include "tags.h"
@@ -1548,6 +1549,14 @@ getpackets(void)
         }
 
 
+        case PACKET_TYPE_CHOSEN_COOPSAVE:
+            chosenCoopReceiveSave((uint8_t const *)packbuf, packbufleng);
+            break;
+
+        case PACKET_TYPE_CHOSEN_LOADOUT:
+            chosenCoopReceiveLoadout((uint8_t const *)packbuf, packbufleng);
+            break;
+
         case PACKET_TYPE_NEW_GAME:
         {
             extern SWBOOL NewGame, ShortGameMode, DemoInitOnce;
@@ -1585,6 +1594,7 @@ getpackets(void)
             gNet.MultiGameType = p->GameType+1;
             chosenNetBots(p->Bots, p->BotSkill);  // SW Chosen: the host's bots
             chosenModeStart(p->Match);
+            chosenCoopStart(p->CoopContinue != 0);
 
             // settings for No Respawn Commbat mode
             if (gNet.MultiGameType == MULTI_GAME_COMMBAT_NO_RESPAWN)

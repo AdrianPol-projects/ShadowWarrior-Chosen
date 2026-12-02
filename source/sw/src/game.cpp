@@ -53,6 +53,7 @@ Things required to make savegames work:
 #include "panel.h"
 #include "touchcontrols.h"
 #include "chosen.h"
+#include "swcoop.h"
 #include "game.h"
 #include "interp.h"
 #include "interpso.h"
@@ -3018,6 +3019,9 @@ void InitRunLevel(void)
 
     CheckVersion(GameVersion);
 
+    // SW Chosen: a continued co-op game gives the saved gear (every machine, the same moment)
+    chosenCoopApply();
+
     // IMPORTANT - MUST be right before game loop AFTER waitforeverybody
     InitTimingVars();
 
@@ -4267,6 +4271,13 @@ char WangBangMacro[10][64];
 
 SWBOOL DoQuickSave(short save_num)
 {
+    // SW Chosen: in a co-op network game everybody saves the gear (swcoop.cpp)
+    if (chosenCoopCanSave())
+    {
+        chosenCoopSave(save_num);
+        return FALSE;
+    }
+
     PauseAction();
 
     if (SaveGame(save_num) != -1)

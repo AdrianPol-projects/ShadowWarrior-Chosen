@@ -13,6 +13,7 @@ Unzip, put your `SW.GRP` next to the game and start it. Shadow Warrior Classic C
     * **Gun Game**: every kill gives the next weapon (Uzi, riot gun, rail gun, missiles, guardian head, grenades, shurikens, then the sword); a sword kill wins.
     * **Last Man Standing**: 3 lives each; who is out stays down; the last one left wins the round.
     * **Juggernaut**: the first to score becomes the juggernaut (300 health, bigger); who kills them becomes it; 10 kills as the juggernaut win.
+  * **Co-op saves**: SAVE GAME in a co-op network game saves on every machine (level and everybody's gear); the host picks it with *Co-op* in *Net Options* and the level starts again with the saved gear (by player name).
   * **Bots in network games**: the host's *Other Options* have *Bots* and *Bot Skill*; the host plays the bots, so LAN games and online lobbies (public or with the server key) can mix people and bots. Everybody sees them as players, the lobby list counts them and the website's live view shows them. Command line: `-hostbotsN`, `-botskillN` (0-3).
   * **PLAYERS**: how many play (2-8). Shadow Warrior's network game waits until all of them are there.
   * **HOST LAN GAME**: waits for the players, then the NETWORK GAME screen: game type (WangBang, co-op, ...), level, limits, START GAME.

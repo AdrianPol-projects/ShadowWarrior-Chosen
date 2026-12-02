@@ -24,6 +24,7 @@ Prepared for public release: 03/28/2005 - Charlie Wiederhold, 3D Realms
 */
 //-------------------------------------------------------------------------
 #include "swmodes.h"
+#include "swcoop.h"
 #include "chosen.h"
 #include "build.h"
 #include "osd.h"
@@ -420,8 +421,9 @@ extern char UserMapName[80];
 SWBOOL MNU_ChosenBotsDraw(UserCall call, MenuItem_p item);
 static SWBOOL MNU_ChosenNetBots(void);
 static SWBOOL MNU_ChosenBotSkill(void);
-extern char s_netBotsText[], s_netBotSkillText[], s_gunGameText[];
+extern char s_netBotsText[], s_netBotSkillText[], s_gunGameText[], s_coopContinueText[];
 SWBOOL MNU_ChosenGunGame(void);
+SWBOOL MNU_ChosenCoopContinue(void);
 MenuItem network_extra_i[] =
 {
     {DefSlider(sldr_monsters, 0, "Monsters"),OPT_XS, OPT_LINE(0), 1, m_defshade, 0, NULL, NULL, NULL},
@@ -434,6 +436,7 @@ MenuItem network_extra_i[] =
     {DefOption(0, s_netBotsText), OPT_XS, OPT_LINE(5), 1, m_defshade, 0, MNU_ChosenNetBots, NULL, NULL},
     {DefOption(0, s_netBotSkillText), OPT_XS, OPT_LINE(6), 1, m_defshade, 0, MNU_ChosenBotSkill, NULL, NULL},
     {DefOption(0, s_gunGameText), OPT_XS, OPT_LINE(7), 1, m_defshade, 0, MNU_ChosenGunGame, NULL, NULL},
+    {DefOption(0, s_coopContinueText), OPT_XS, OPT_LINE(8), 1, m_defshade, 0, MNU_ChosenCoopContinue, NULL, NULL},
     {DefNone}
 };
 
@@ -543,7 +546,7 @@ int32_t gSwBotSkill = 1;   // 0 easy .. 3 insane (jplayer.cpp: computergetinput)
 static int32_t s_botLevel = 1;
 static char s_botCountText[32], s_botSkillText[40], s_botLevelText[64];
 int32_t gSwNetBots = 0;    // bots in a network game this machine hosts
-char s_netBotsText[32], s_netBotSkillText[40], s_gunGameText[32];
+char s_netBotsText[32], s_netBotSkillText[40], s_gunGameText[32], s_coopContinueText[72];
 static const char *const kBotSkillNames[] = { "Easy", "Normal", "Hard", "Insane" };
 
 static void MNU_ChosenBotsText(void)
@@ -553,6 +556,10 @@ static void MNU_ChosenBotsText(void)
     Bsnprintf(s_netBotsText, sizeof(s_netBotsText), "Bots: %d", gSwNetBots);
     Bsnprintf(s_netBotSkillText, sizeof(s_netBotSkillText), "Bot Skill: %s", kBotSkillNames[clamp(gSwBotSkill, 0, 3)]);
     Bsnprintf(s_gunGameText, sizeof(s_gunGameText), "Match: %s", chosenMatchName(gSwMatch));
+    char const *pzSave = gSwCoopContinue > 0 ? chosenCoopSlotText(gSwCoopContinue - 1) : NULL;
+    if (!pzSave)
+        gSwCoopContinue = 0;
+    Bsnprintf(s_coopContinueText, sizeof(s_coopContinueText), "Co-op: %s", pzSave ? pzSave : "New Game");
     char const *pzDesc = LevelInfo[s_botLevel].Description;
     Bsnprintf(s_botLevelText, sizeof(s_botLevelText), "Level: %s", pzDesc && pzDesc[0] ? pzDesc : LevelInfo[s_botLevel].LevelName);
 }
@@ -595,6 +602,18 @@ void chosenNetBots(int nBots, int nSkill)
     gSwBotSkill = clamp(nSkill, 0, 3);
     if (nBots)
         LOG_F(INFO, "Network game: %d bots (%s)", nBots, kBotSkillNames[gSwBotSkill]);
+}
+
+// Net Options: continue a co-op save (only slots with a save; then "New Game" again)
+SWBOOL MNU_ChosenCoopContinue(void)
+{
+    int next = gSwCoopContinue;
+    do
+        next = next >= 10 ? 0 : next + 1;
+    while (next > 0 && !chosenCoopSlotText(next - 1));
+    gSwCoopContinue = next;
+    MNU_ChosenBotsText();
+    return TRUE;
 }
 
 SWBOOL MNU_ChosenGunGame(void)
@@ -2320,6 +2339,10 @@ MNU_StartNetGame(void)
         PACKET_NEW_GAME p;
 
         p.PacketType = PACKET_TYPE_NEW_GAME;
+        bool const bContinue = gSwCoopContinue > 0 && gs.NetGameType + 1 == MULTI_GAME_COOPERATIVE
+            && chosenCoopContinue(gSwCoopContinue - 1, &Level, &Skill);  // sends the loadouts first
+        p.CoopContinue = bContinue;
+        chosenCoopStart(bContinue);
         p.Level = Level;
         p.Skill = Skill;
         p.GameType = gs.NetGameType;
@@ -3409,6 +3432,12 @@ MNU_SaveGameCheck(MenuItem *item)
     if (0)      // JBF: Until we fix the symbol table dilemma, saving is off limits
     {
         SET(item->flags, mf_disabled);
+        return TRUE;
+    }
+
+    if (chosenCoopCanSave())
+    {
+        RESET(item->flags, mf_disabled);  // SW Chosen: a co-op save on every machine
         return TRUE;
     }
 

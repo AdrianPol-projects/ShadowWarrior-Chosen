@@ -77,6 +77,7 @@ typedef struct
     uint8_t Bots;      // SW Chosen: computer players the host plays (after the people)
     uint8_t BotSkill;
     uint8_t Match;     // SW Chosen: the match type (swmodes.h kChosenMatch...)
+    uint8_t CoopContinue;  // SW Chosen: the players get their gear from the loadouts sent before (swcoop.cpp)
 } PACKET_NEW_GAME,*PACKET_NEW_GAMEp;
 
 typedef struct

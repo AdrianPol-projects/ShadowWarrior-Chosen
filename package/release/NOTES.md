@@ -21,6 +21,7 @@ Everybody in a network game needs **1.4**.
 
 ## New in 1.4
 - **Match types** for WangBang (MATCH on the PLAY WITH BOTS page and in the host's Net Options), in bot matches and network games, bots included: **Last Man Standing** (3 lives each; who is out stays down; the last one left wins the round) and **Juggernaut** (the first to score becomes the juggernaut with 300 health and a bigger body; who kills the juggernaut becomes it; 10 kills as the juggernaut win), next to the **Gun Game**.
+- **Co-op saves** in network games: SAVE GAME in a co-op game saves on every player's machine at once (the level and everybody's weapons, ammo, inventory, armor and health). The host continues it with **Co-op** in Net Options: the level starts again for everybody with the saved gear (players are matched by name; new players start as usual). The level starts over: Shadow Warrior's network game can't load a running game's state on every machine.
 - This version's downloads are Windows, Android and the web version (Linux, macOS and iPad builds are paused).
 
 ## New in 1.3
