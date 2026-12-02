@@ -30,6 +30,7 @@ See the GNU General Public License for more details.
 #include "game.h"
 #include "menus.h"
 #include "network.h"
+#include "swmodes.h"
 #include "chosen.h"
 #include "netrelay.h"
 
@@ -495,6 +496,7 @@ void chosenLeaveGame(void)
     }
     bNetGame = false;
     chosenNetBots(0, gSwBotSkill);  // the bots go with the game
+    chosenModeStart(0);
     if (bAdvertising)
         lanAdvertiseStop();
     bAdvertising = false;

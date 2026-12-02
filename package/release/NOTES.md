@@ -20,6 +20,7 @@ Everybody in a network game needs **1.3**.
 
 
 ## New in 1.3
+- **Gun Game** for WangBang (MATCH on the PLAY WITH BOTS page and in the host's Net Options): every kill gives the next weapon (Uzi, riot gun, rail gun, missiles, guardian head, grenades, shurikens, then the sword); a sword kill wins. Bots play it too, and it works in network games.
 - **Chat on the dashboard**: chat lines of a network game show on the game's live page, and lines written there show in the game.
 
 ## New in 1.1

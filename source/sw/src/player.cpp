@@ -30,6 +30,7 @@ Prepared for public release: 03/28/2005 - Charlie Wiederhold, 3D Realms
 #include "keys.h"
 #include "names2.h"
 #include "panel.h"
+#include "swmodes.h"
 #include "game.h"
 #include "tags.h"
 #include "player.h"
@@ -6517,6 +6518,7 @@ DoPlayerDeathMessage(PLAYERp pp, PLAYERp killer)
     SWBOOL SEND_OK = FALSE;
 
     killer->KilledPlayer[pp-Player]++;
+    chosenModeKill(pp, killer);  // SW Chosen: the Gun Game
 
     if (pp == killer && pp == Player + myconnectindex)
     {
@@ -7989,6 +7991,8 @@ domovethings(void)
 
     if (MyCommPlayerQuit())
         return;
+
+    chosenModeTick();  // SW Chosen: the Gun Game, the same tic on every machine
 
     UpdateScrollingMessages();  // Update the multiplayer type messages
     UpdateConMessages();    // Update the console messages

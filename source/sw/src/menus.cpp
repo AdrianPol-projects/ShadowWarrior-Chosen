@@ -23,6 +23,7 @@ Original Source: 1997 - Frank Maddin and Jim Norwood
 Prepared for public release: 03/28/2005 - Charlie Wiederhold, 3D Realms
 */
 //-------------------------------------------------------------------------
+#include "swmodes.h"
 #include "chosen.h"
 #include "build.h"
 #include "osd.h"
@@ -419,7 +420,8 @@ extern char UserMapName[80];
 SWBOOL MNU_ChosenBotsDraw(UserCall call, MenuItem_p item);
 static SWBOOL MNU_ChosenNetBots(void);
 static SWBOOL MNU_ChosenBotSkill(void);
-extern char s_netBotsText[], s_netBotSkillText[];
+extern char s_netBotsText[], s_netBotSkillText[], s_gunGameText[];
+SWBOOL MNU_ChosenGunGame(void);
 MenuItem network_extra_i[] =
 {
     {DefSlider(sldr_monsters, 0, "Monsters"),OPT_XS, OPT_LINE(0), 1, m_defshade, 0, NULL, NULL, NULL},
@@ -431,6 +433,7 @@ MenuItem network_extra_i[] =
     // SW Chosen: bots in the network game (the host plays them)
     {DefOption(0, s_netBotsText), OPT_XS, OPT_LINE(5), 1, m_defshade, 0, MNU_ChosenNetBots, NULL, NULL},
     {DefOption(0, s_netBotSkillText), OPT_XS, OPT_LINE(6), 1, m_defshade, 0, MNU_ChosenBotSkill, NULL, NULL},
+    {DefOption(0, s_gunGameText), OPT_XS, OPT_LINE(7), 1, m_defshade, 0, MNU_ChosenGunGame, NULL, NULL},
     {DefNone}
 };
 
@@ -540,7 +543,7 @@ int32_t gSwBotSkill = 1;   // 0 easy .. 3 insane (jplayer.cpp: computergetinput)
 static int32_t s_botLevel = 1;
 static char s_botCountText[32], s_botSkillText[40], s_botLevelText[64];
 int32_t gSwNetBots = 0;    // bots in a network game this machine hosts
-char s_netBotsText[32], s_netBotSkillText[40];
+char s_netBotsText[32], s_netBotSkillText[40], s_gunGameText[32];
 static const char *const kBotSkillNames[] = { "Easy", "Normal", "Hard", "Insane" };
 
 static void MNU_ChosenBotsText(void)
@@ -549,6 +552,7 @@ static void MNU_ChosenBotsText(void)
     Bsnprintf(s_botSkillText, sizeof(s_botSkillText), "Difficulty: %s", kBotSkillNames[clamp(gSwBotSkill, 0, 3)]);
     Bsnprintf(s_netBotsText, sizeof(s_netBotsText), "Bots: %d", gSwNetBots);
     Bsnprintf(s_netBotSkillText, sizeof(s_netBotSkillText), "Bot Skill: %s", kBotSkillNames[clamp(gSwBotSkill, 0, 3)]);
+    Bsnprintf(s_gunGameText, sizeof(s_gunGameText), "Match: %s", gSwGunGame ? "Gun Game" : "WangBang");
     char const *pzDesc = LevelInfo[s_botLevel].Description;
     Bsnprintf(s_botLevelText, sizeof(s_botLevelText), "Level: %s", pzDesc && pzDesc[0] ? pzDesc : LevelInfo[s_botLevel].LevelName);
 }
@@ -593,6 +597,13 @@ void chosenNetBots(int nBots, int nSkill)
         LOG_F(INFO, "Network game: %d bots (%s)", nBots, kBotSkillNames[gSwBotSkill]);
 }
 
+SWBOOL MNU_ChosenGunGame(void)
+{
+    gSwGunGame = !gSwGunGame;
+    MNU_ChosenBotsText();
+    return TRUE;
+}
+
 static SWBOOL MNU_ChosenBotSkill(void)
 {
     gSwBotSkill = (gSwBotSkill + 1) % 4;
@@ -617,6 +628,7 @@ static SWBOOL MNU_ChosenBotsStart(void)
     FakeMultiNumPlayers = clamp(gSwBotCount, 1, MAX_SW_PLAYERS - 1);
     BotMode = TRUE;
     gNet.MultiGameType = MULTI_GAME_AI_BOTS;
+    chosenModeStart(gSwGunGame);
     ready2send = 0;
     Level = s_botLevel;
     ExitMenus();
@@ -889,6 +901,7 @@ MenuItem chosenbots_i[] =
     {DefOption(0, s_botCountText), OPT_XS, OPT_LINE(0), 1, m_defshade, 0, MNU_ChosenBotCount, NULL, NULL},
     {DefOption(0, s_botSkillText), OPT_XS, OPT_LINE(1), 1, m_defshade, 0, MNU_ChosenBotSkill, NULL, NULL},
     {DefOption(0, s_botLevelText), OPT_XS, OPT_LINE(2), 1, m_defshade, 0, MNU_ChosenBotLevel, NULL, NULL},
+    {DefOption(0, s_gunGameText), OPT_XS, OPT_LINE(3), 1, m_defshade, 0, MNU_ChosenGunGame, NULL, NULL},
     {DefOption(0, "Start Match"), OPT_XS, OPT_LINE(4), 1, m_defshade, 0, MNU_ChosenBotsStart, NULL, NULL},
     {DefNone}
 };
@@ -2319,7 +2332,9 @@ MNU_StartNetGame(void)
         p.Nuke = gs.NetNuke;
         p.Bots = clamp(gSwNetBots, 0, MAX_SW_PLAYERS - max<int>(CommPlayers, 1));
         p.BotSkill = clamp(gSwBotSkill, 0, 3);
+        p.GunGame = gSwGunGame ? 1 : 0;
         chosenNetBots(p.Bots, p.BotSkill);  // the host plays them
+        chosenModeStart(p.GunGame);
 
         netbroadcastpacket((uint8_t*)(&p), sizeof(p));            // TENSW
     }

@@ -28,6 +28,7 @@ Prepared for public release: 03/28/2005 - Charlie Wiederhold, 3D Realms
 #include "mmulti.h"
 
 #include "keys.h"
+#include "swmodes.h"
 #include "game.h"
 #include "config.h"
 #include "tags.h"
@@ -1583,6 +1584,7 @@ getpackets(void)
             gNet.TimeLimitClock = gNet.TimeLimit;
             gNet.MultiGameType = p->GameType+1;
             chosenNetBots(p->Bots, p->BotSkill);  // SW Chosen: the host's bots
+            chosenModeStart(p->GunGame);
 
             // settings for No Respawn Commbat mode
             if (gNet.MultiGameType == MULTI_GAME_COMMBAT_NO_RESPAWN)

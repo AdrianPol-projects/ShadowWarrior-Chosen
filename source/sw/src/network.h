@@ -76,6 +76,7 @@ typedef struct
     SWBOOL Nuke;
     uint8_t Bots;      // SW Chosen: computer players the host plays (after the people)
     uint8_t BotSkill;
+    uint8_t GunGame;   // SW Chosen 1.3: the Gun Game (swmodes.cpp)
 } PACKET_NEW_GAME,*PACKET_NEW_GAMEp;
 
 typedef struct
