@@ -28,6 +28,25 @@ Unzip, put your `SW.GRP` next to the game and start it. Shadow Warrior Classic C
 
 Building: `.github/workflows/release.yml` (all platforms), `platform/Android`, `platform/iOS`, `platform/Web`; on Linux `make sw`. The relay server is NotBlood Chosen's `server/` with `SITE=sw` ([SERVER.md](SERVER.md)); the public one is sw.pi-mole.com.
 
+## Public online lobbies
+
+Anybody can play online, with no account, no key and no port forwarding: the public server
+**[sw.pi-mole.com](https://sw.pi-mole.com/)** keeps a list of lobbies that everyone sees and can join. Desktop, Android and browser
+players play together (everybody needs the same version).
+
+- **Host a lobby:** MULTIPLAYER › **ONLINE** › HOST A LOBBY (bots and the match type are in the game options). In a web browser: open **https://sw.pi-mole.com/play/**, pick your game files once
+  (they stay in the browser), then host the same way.
+- **Join a lobby:** MULTIPLAYER › ONLINE › FIND LOBBIES, then pick one (command line: `-online-join "name"`). Or open **https://sw.pi-mole.com/**, the live page with every lobby, and click
+  **Join in browser** under one: the game starts in the browser and goes straight into that lobby.
+- **Lobby settings** (the host):
+  - **Password** (optional): makes the lobby private: only players who type the same password get in.
+  - Shadow Warrior's network game keeps every machine in step from the first moment, so players join a lobby
+    before its game starts (not during it).
+- **Limits:** the server is a small Raspberry Pi, so it runs at most **4 public lobbies of this game at once**
+  (and a limited number of players). When they are all taken, a new lobby says the server is busy: try again later.
+  Whoever has the server's **key** (ONLINE › *KEY*) can always host and connect, even when the public slots are full.
+
+
 ## Acknowledgments
 
 VoidSW by the NBlood contributors (based on JFShadowWarrior by Jonathon Fowler and the EDuke32 engine work), NBlood by nukeykt and contributors, NotBlood by clipmove, EDuke32 by the EDuke32 team, the Build engine by Ken Silverman, Shadow Warrior by 3D Realms. See [AUTHORS.md](AUTHORS.md). Shadow Warrior is a trademark of its owners; this project contains no game data.

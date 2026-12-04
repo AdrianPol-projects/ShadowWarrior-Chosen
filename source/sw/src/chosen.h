@@ -57,6 +57,8 @@ void onlineSetStatus(const char *pzText);
 bool chosenHostGame(bool bOnline);
 bool chosenJoinAddress(const char *pzAddress);
 bool chosenJoinLobby(const char *pzLobby);
+// -online-join "lobby" (the server's web page links games this way): joins once the game runs
+void chosenJoinAtStart(const char *pzLobby);
 // a network game is being left: closes the connections, back to single player
 void chosenLeaveGame(void);
 bool chosenInNetGame(void);

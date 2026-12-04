@@ -3267,7 +3267,11 @@ int32_t app_main(int32_t argc, char const * const * argv)
         {
             continue;
         }
-        if (!Bstrcasecmp(argv[i]+1, "setup"))
+        if (!Bstrcasecmp(argv[i]+1, "online-join") && i + 1 < argc)
+        {
+            chosenJoinAtStart(argv[++i]);   // Shadow Warrior Chosen: straight into an online lobby
+        }
+        else if (!Bstrcasecmp(argv[i]+1, "setup"))
         {
             CommandSetup = TRUE;
             g_noSetup = 0;

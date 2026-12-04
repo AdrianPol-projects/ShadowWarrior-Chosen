@@ -726,9 +726,25 @@ static void chosenTestHook(void)
     }
 }
 
+static std::string gJoinAtStart;
+
+void chosenJoinAtStart(const char *pzLobby)
+{
+    gJoinAtStart = pzLobby ? pzLobby : "";
+}
+
 void chosenFrame(void)
 {
     chosenTestHook();
+
+    // -online-join: into the lobby once the title screen runs (cleared first: joining calls this frame too)
+    extern SWBOOL InMenuLevel;
+    if (!gJoinAtStart.empty() && InMenuLevel && timerGetTicks() > 2000)
+    {
+        std::string const lobby = gJoinAtStart;
+        gJoinAtStart.clear();
+        chosenJoinLobby(lobby.c_str());
+    }
 
     if (bAdvertising)
     {
